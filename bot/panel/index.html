@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Панель поддержки</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="home" hidden>
+    <header>
+      <h1 id="title">Поддержка</h1>
+      <div id="stats"></div>
+      <nav id="tabs">
+        <button data-tab="open">Открытые</button>
+        <button data-tab="closed">Закрытые</button>
+        <button data-tab="all">Все</button>
+        <button data-tab="admins" id="admins-tab" hidden>Админы</button>
+      </nav>
+      <input id="search" type="search" placeholder="Имя, @username, ID, обращение или текст" aria-label="Поиск">
+    </header>
+    <main id="content"></main>
+  </div>
+
+  <div id="ticket" hidden>
+    <div id="ticket-head"></div>
+    <div id="messages"></div>
+    <form id="composer">
+      <textarea id="reply" rows="1" maxlength="4000" placeholder="Ответ пользователю…" aria-label="Ответ"></textarea>
+      <button id="send" aria-label="Отправить">➤</button>
+    </form>
+    <p id="closed-note" hidden>Обращение закрыто</p>
+  </div>
+
+  <p id="fatal" hidden></p>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Запуск и обновление: docker compose pull && docker compose up -d
+services:
+  bot:
+    image: ghcr.io/webkarlik/telegramsupportbot:latest
+    build: .  # для своей версии: docker compose up -d --build
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /app/data
+      WEB_HOST: 0.0.0.0
+      WEB_PORT: 8080
+    volumes:
+      - bot-data:/app/data
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  # HTTPS для веб-панели. Запускается, если в .env указано COMPOSE_PROFILES=webapp.
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["webapp"]
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${WEBAPP_DOMAIN:-localhost} --to bot:8080
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy-data:/data
+    depends_on:
+      - bot
+
+volumes:
+  bot-data:
+  caddy-data:

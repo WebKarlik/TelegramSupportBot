@@ -1,0 +1,97 @@
+:root {
+  --bg: var(--tg-theme-secondary-bg-color, #f1f2f6);
+  --surface: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, #fff));
+  --text: var(--tg-theme-text-color, #111);
+  --hint: var(--tg-theme-hint-color, #7d828a);
+  --link: var(--tg-theme-link-color, #2481cc);
+  --accent: var(--tg-theme-button-color, #2481cc);
+  --on-accent: var(--tg-theme-button-text-color, #fff);
+  --danger: var(--tg-theme-destructive-text-color, #d93a3f);
+  --line: rgba(127, 127, 127, .2);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+button, input, textarea { font: inherit; color: inherit; border: 0; }
+button { cursor: pointer; background: none; }
+button:disabled { opacity: .5; }
+
+input, textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+/* Список */
+header { position: sticky; top: 0; z-index: 1; padding: 12px; background: var(--bg); }
+h1 { margin: 0 0 4px; font-size: 18px; }
+#stats { margin-bottom: 10px; color: var(--hint); font-size: 13px; }
+#tabs { display: flex; margin-bottom: 8px; padding: 3px; border-radius: 10px; background: var(--surface); }
+#tabs button { flex: 1; padding: 7px 4px; border-radius: 8px; font-size: 14px; }
+#tabs .active { background: var(--accent); color: var(--on-accent); }
+
+main { padding: 0 12px 24px; }
+.card { margin-bottom: 12px; border-radius: 12px; background: var(--surface); overflow: hidden; }
+.item { display: block; width: 100%; padding: 10px 12px; text-align: left; }
+.item + .item { border-top: 1px solid var(--line); }
+.line { display: flex; gap: 8px; align-items: baseline; }
+.name { flex: 1; min-width: 0; font-weight: 600; }
+.name, .preview { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hint, .preview { color: var(--hint); font-size: 13px; }
+.waiting { color: var(--danger); font-size: 12px; font-weight: 600; }
+.empty { padding: 48px 16px; text-align: center; color: var(--hint); }
+
+/* Админы */
+.pad { display: grid; gap: 8px; padding: 12px; }
+.pad h2 { margin: 0; font-size: 15px; }
+.pad input { background: var(--bg); }
+.pad .line { align-items: center; }
+.button { padding: 8px 14px; border-radius: 10px; background: var(--accent); color: var(--on-accent); }
+.button.plain { flex: none; background: var(--bg); color: var(--text); }
+.danger { color: var(--danger); }
+
+/* Обращение */
+#ticket { display: flex; flex-direction: column; min-height: 100vh; }
+#ticket-head {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; gap: 10px; align-items: center;
+  min-height: 56px; padding: 8px 12px;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+#ticket-head > div { flex: 1; min-width: 0; }
+#ticket-head a { color: var(--link); }
+#messages { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 12px; }
+.day { align-self: center; margin: 6px 0; color: var(--hint); font-size: 12px; }
+.bubble { align-self: flex-start; max-width: 82%; padding: 7px 11px; border-radius: 14px; background: var(--surface); }
+.bubble.admin { align-self: flex-end; background: var(--accent); color: var(--on-accent); }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.meta { margin-top: 2px; font-size: 11px; opacity: .7; text-align: right; }
+.bubble img, .bubble video { display: block; max-width: 100%; max-height: 320px; border-radius: 10px; }
+.bubble audio { max-width: 100%; }
+.attachment { padding: 6px 10px; border-radius: 8px; background: rgba(127, 127, 127, .2); }
+
+#composer {
+  position: sticky; bottom: 0;
+  display: flex; gap: 8px; align-items: flex-end;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  background: var(--surface); border-top: 1px solid var(--line);
+}
+#reply { max-height: 140px; resize: none; background: var(--bg); }
+#send { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+#closed-note { margin: 0; padding: 12px; text-align: center; color: var(--hint); }
+
+#fatal { padding: 64px 24px; text-align: center; }
+.toast {
+  position: fixed; left: 50%; bottom: 80px; z-index: 2; transform: translateX(-50%);
+  max-width: 90%; padding: 9px 14px; border-radius: 10px;
+  background: rgba(0, 0, 0, .85); color: #fff; text-align: center;
+}
