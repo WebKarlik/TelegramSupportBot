@@ -55,6 +55,8 @@ async def show_help(message: Message, service: SupportService):
             "/deladmin ID — удалить"
         )
     await message.answer(text, reply_markup=ReplyKeyboardRemove())
+    # До первого /start Telegram не даёт настроить админу меню и кнопку «Панель».
+    await service.ui.setup_admin(message.from_user.id)
 
 
 @router.message(Command("panel"))
